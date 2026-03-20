@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: EnglishCourseManager
+
+  # Cấu hình Database H2 chạy trong bộ nhớ
+  datasource:
+    url: jdbc:h2:mem:englishdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # Cho phép truy cập giao diện quản lý DB trên trình duyệt
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # Tắt cache Thymeleaf để sửa giao diện là thấy thay đổi ngay
+  thymeleaf:
+    cache: false
